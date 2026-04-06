@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Secure End-to-End Encrypted Messaging and File Sharing System" />
+  <title>Secure Messaging System | Project Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <header class="hero">
+    <div class="hero__inner container">
+      <p class="eyebrow">Cryptography + Full Stack Security</p>
+      <h1>Secure End-to-End Encrypted Messaging and File Sharing System</h1>
+      <p class="hero__subtitle">
+        A practical implementation of authenticated key exchange, encrypted messaging, replay defense,
+        and encrypted file transport using React, Node.js, and MongoDB.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="../README.md">Read Full Technical README</a>
+        <a class="btn btn--ghost" href="../Project_Report.md">Open Project Report</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel reveal">
+      <h2>System Snapshot</h2>
+      <div class="grid grid--3">
+        <article class="card">
+          <h3>Client</h3>
+          <p>React + Vite UI with Web Crypto API and IndexedDB for local cryptographic key handling.</p>
+        </article>
+        <article class="card">
+          <h3>Server</h3>
+          <p>Express REST API with JWT auth, signature verification, replay checks, and audit logging.</p>
+        </article>
+        <article class="card">
+          <h3>Data</h3>
+          <p>MongoDB stores ciphertext, metadata, and security events; plaintext never persists server-side.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel reveal">
+      <h2>Security Architecture</h2>
+      <div class="grid grid--2">
+        <article class="card card--accent">
+          <h3>Confidentiality</h3>
+          <ul>
+            <li>AES-GCM encryption for messages and files</li>
+            <li>Client-side encryption and decryption only</li>
+            <li>Server stores ciphertext and metadata only</li>
+          </ul>
+        </article>
+        <article class="card card--accent">
+          <h3>Authentication and Integrity</h3>
+          <ul>
+            <li>ECDSA signatures on exchange and message payloads</li>
+            <li>Server-side signature verification against uploaded identity keys</li>
+            <li>Client-side verification before decryption</li>
+          </ul>
+        </article>
+        <article class="card card--accent">
+          <h3>Replay Resistance</h3>
+          <ul>
+            <li>Nonce uniqueness checks</li>
+            <li>Timestamp validity window</li>
+            <li>Monotonic sequence number enforcement</li>
+          </ul>
+        </article>
+        <article class="card card--accent">
+          <h3>Operational Controls</h3>
+          <ul>
+            <li>JWT-protected endpoints</li>
+            <li>Helmet, CORS, rate limiting</li>
+            <li>Security audit logging with event severity</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel reveal">
+      <h2>Protocol Flow</h2>
+      <ol class="timeline">
+        <li>
+          <strong>Identity Key Setup</strong>
+          <span>Users generate local keys and publish identity public keys to the server.</span>
+        </li>
+        <li>
+          <strong>Signed ECDH Exchange</strong>
+          <span>Ephemeral keys are signed and verified to prevent man-in-the-middle substitution.</span>
+        </li>
+        <li>
+          <strong>Session Key Derivation</strong>
+          <span>Both sides derive the same AES session key through ECDH + HKDF.</span>
+        </li>
+        <li>
+          <strong>Secure Messaging and Files</strong>
+          <span>Ciphertext, IV, nonce, sequence number, and signatures are exchanged through API.</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="panel reveal">
+      <h2>Tech Stack</h2>
+      <div class="chips">
+        <span>React</span>
+        <span>Vite</span>
+        <span>Web Crypto API</span>
+        <span>IndexedDB</span>
+        <span>Node.js</span>
+        <span>Express</span>
+        <span>MongoDB</span>
+        <span>Mongoose</span>
+        <span>JWT</span>
+        <span>bcrypt</span>
+      </div>
+    </section>
+
+    <section class="panel reveal">
+      <h2>Project Assets</h2>
+      <div class="grid grid--2">
+        <article class="card">
+          <h3>Documentation</h3>
+          <p>Architecture and implementation details are available in repository documents.</p>
+          <ul>
+            <li><a href="../README.md">README</a></li>
+            <li><a href="../SETUP.md">SETUP</a></li>
+            <li><a href="../TESTING_GUIDE.md">TESTING GUIDE</a></li>
+            <li><a href="../Project_Report.md">PROJECT REPORT</a></li>
+            <li><a href="../Stride.md">STRIDE NOTES</a></li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Preview Screenshots</h3>
+          <div class="shots">
+            <img src="../Screenshot%202025-12-03%20234226.png" alt="App screenshot 1" />
+            <img src="../Screenshot%202025-12-03%20234231.png" alt="App screenshot 2" />
+            <img src="../Screenshot%202025-12-03%20234236.png" alt="App screenshot 3" />
+            <img src="../Screenshot%202025-12-03%20234244.png" alt="App screenshot 4" />
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>Built for secure communication research and implementation practice.</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
