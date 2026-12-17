@@ -13,7 +13,7 @@ import {
 import './LoginPage.css';
 
 // Use direct axios for login (no token needed yet)
-const API_URL = 'http://localhost:5000/api';
+const API_URL = 'http://localhost:7201/api';
 
 function LoginPage() {
   const [username, setUsername] = useState('');

@@ -5,7 +5,7 @@ import { generateECCKeyPair, saveKeyPair, exportPublicKeyAsJWKString } from '../
 import './RegisterPage.css';
 
 // Use direct axios for registration (no token needed)
-const API_URL = 'http://localhost:5000/api';
+const API_URL = 'http://localhost:7201/api';
 
 function RegisterPage() {
   const [username, setUsername] = useState('');
